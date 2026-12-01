@@ -2,9 +2,67 @@
    Plugins :: zeimoto :: Panel
    ==========================================================
 
-   Styles the active content-language indicator in the Panel top bar.
+   Styles shared Panel presentation and the active content-language
+   indicator in the Panel top bar.
 
    ========================================================== */
+
+:root {
+  --zeimoto-panel-gap: var(--spacing-4);
+}
+
+figure {
+  --back: #e6e5e5 !important;
+}
+
+td {
+  .k-tag {
+    background-color: transparent !important;
+  }
+}
+
+.k-blocks:has(> .k-blocks-list > .k-block-container) {
+  background: transparent;
+}
+
+.k-blocks {
+  box-shadow: none;
+}
+
+.k-blocks:not(:has(> .k-blocks-list:empty), [data-disabled="true"]) {
+  box-shadow: none;
+}
+
+.k-block {
+  background-color: transparent;
+}
+
+.k-blocks-list > .k-block-container:not([data-selected="true"]) {
+  outline: 1px solid var(--input-color-border);
+}
+
+.k-blocks-list > .k-block-container + .k-block-container {
+  margin-block-start: var(--spacing-3);
+}
+
+.k-blocks-list > .k-block-container {
+  border-bottom: 0;
+  border-radius: var(--rounded);
+  box-shadow: none;
+}
+
+.k-blocks-list:not(.k-layout *) {
+  border: 0;
+  outline: none;
+}
+
+.k-blocks-list:not(.k-layout *) > .k-block-container {
+  box-shadow: var(--shadow);
+}
+
+.k-layout .k-blocks-list > .k-block-container {
+  box-shadow: none;
+}
 
 .k-zeimoto-language-indicator {
   display: inline-flex;
