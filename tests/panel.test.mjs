@@ -12,12 +12,19 @@ import { readFileSync } from "node:fs"
 import vm from "node:vm"
 
 const source = readFileSync(new URL("../index.js", import.meta.url), "utf8")
-const setup = (fetch = async () => Response.json({ details: { heroTitle: { message: "Required" } } }, { status: 422 })) => {
+const setup = (
+  fetch = async () => Response.json({ details: { heroTitle: { message: "Required" } } }, { status: 422 })
+) => {
   const events = []
   let extension
   const panel = {
-    view: { props: { api: "/pages/about" } }, language: { code: "en" }, api: { endpoint: "http://localhost/api" },
-    events: { emit: (...args) => events.push(args) }, plugin: (_name, config) => { extension = config },
+    view: { props: { api: "/pages/about" } },
+    language: { code: "en" },
+    api: { endpoint: "http://localhost/api" },
+    events: { emit: (...args) => events.push(args) },
+    plugin: (_name, config) => {
+      extension = config
+    },
   }
   const window = { fetch, location: { href: "http://localhost/io" } }
   vm.runInNewContext(source.replace(/^import .*$/m, ""), { window, panel, URL, Request, Headers, console })
@@ -78,7 +85,12 @@ test("late responses cannot replace the newer save result", async () => {
 
 test("navigation prevents an old response from changing the new editor", async () => {
   let complete
-  const { window, panel, events } = setup(() => new Promise((resolve) => { complete = resolve }))
+  const { window, panel, events } = setup(
+    () =>
+      new Promise((resolve) => {
+        complete = resolve
+      })
+  )
   const pending = submit(window)
   panel.view.props = { api: "/pages/other" }
   complete(Response.json({ details: { title: {} } }, { status: 422 }))
@@ -88,7 +100,9 @@ test("navigation prevents an old response from changing the new editor", async (
 
 test("error themes preserve source tabs and existing change counts", () => {
   const { tabs } = setup()
-  const original = [{ theme: "positive", columns: { left: { sections: { fields: { type: "fields", fields: { heroTitle: {} } } } } } }]
+  const original = [
+    { theme: "positive", columns: { left: { sections: { fields: { type: "fields", fields: { heroTitle: {} } } } } } },
+  ]
   const context = { tabs: original, diff: { herotitle: "changed" }, errorFields: ["herotitle"], ...tabs.methods }
   const result = tabs.computed.withBadges.call(context)
   assert.equal(result[0].theme, "negative")

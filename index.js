@@ -117,16 +117,21 @@ panel.plugin("zeimoto/panel", {
           },
           ...(this.breadcrumb ?? []),
         ]
-        const indicator = this.$panel.multilang && language.code
-          ? h("span", {
-              class: "k-zeimoto-language-indicator",
-              title: "Editing content in " + this.contentLanguageLabel,
-            }, [
-              h("span", { class: "k-zeimoto-language-indicator-label" }, "Editing"),
-              h("strong", this.contentLanguageLabel),
-              h("span", { class: "k-zeimoto-language-indicator-code" }, language.code.toUpperCase()),
-            ])
-          : null
+        const indicator =
+          this.$panel.multilang && language.code
+            ? h(
+                "span",
+                {
+                  class: "k-zeimoto-language-indicator",
+                  title: "Editing content in " + this.contentLanguageLabel,
+                },
+                [
+                  h("span", { class: "k-zeimoto-language-indicator-label" }, "Editing"),
+                  h("strong", this.contentLanguageLabel),
+                  h("span", { class: "k-zeimoto-language-indicator-code" }, language.code.toUpperCase()),
+                ]
+              )
+            : null
         return h("div", { class: "k-topbar" }, [
           h(Button, {
             class: "k-panel-menu-proxy",
