@@ -81,11 +81,13 @@ over. Check normal top-bar controls, light/dark themes, and the browser console.
 
 ## Development environment
 
-Open `kirby.code-workspace` while this plugin is installed under the zeimoto Kirby
-Kit's `site/plugins/` directory. The workspace uses the kit's Composer and npm
-dependencies, shared formatting rules, and Kirby classes for autocomplete. IDE
-stubs are included; local editor settings, caches, private notes, and `.env` are
-ignored. The formatter launcher currently requires Herd's PHP 8.5 on macOS.
+Develop this plugin in its own clone, linked into the zeimoto Kirby Kit with the
+kit's `npm run plugins:link`. Set `ZEIMOTO_KIT_DIR` to the kit root: the formatter
+launcher uses the kit's PHP-CS-Fixer installation and rules, and currently
+requires Herd's PHP 8.5 on macOS. Run `composer install` in the clone for Kirby
+classes in autocomplete and `composer test` for the plugin's own suite. IDE stubs
+are included; local dependencies, editor settings, caches, private notes, and
+`.env` are ignored.
 
 Install Composer and npm dependencies at the kit root. From that root, check this
 plugin with:

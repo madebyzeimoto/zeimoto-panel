@@ -56,7 +56,6 @@
 
     /* Prettier */
     "prettier.requireConfig": true,
-    "prettier.prettierPath": "${workspaceFolder}/../../../node_modules/prettier",
 
     /* Language Formatters */
     "[php]": {
@@ -91,7 +90,6 @@
 
     /* Intelephense */
     "intelephense.diagnostics.undefinedVariables": "off",
-    "intelephense.environment.includePaths": ["../../../kirby", "../../../vendor"],
 
     "intelephense.files.exclude": [
       "**/.git/**",
